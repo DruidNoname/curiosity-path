@@ -1,0 +1,36 @@
+default_permissions = "curiosity-path"
+
+[permissions.curiosity-path.filesystem]
+":minimal" = "read"
+"~/.nvm/versions/node" = "read"
+"~/.cache/node/corepack/v1/yarn" = "read"
+"~/.codex/packages/app-server-daemon/releases" = "read"
+
+[permissions.curiosity-path.filesystem.":workspace_roots"]
+"." = "write"
+".git" = "read"
+".codex" = "read"
+".agents" = "read"
+".aws" = "read"
+".aws/*" = "deny"
+".env.example" = "read"
+".env" = "deny"
+".env.local" = "deny"
+".env.production" = "deny"
+".env.development" = "deny"
+".env.test" = "deny"
+".env.*.local" = "deny"
+
+[permissions.curiosity-path.network]
+enabled = false
+
+[shell_environment_policy]
+inherit = "core"
+experimental_use_profile = false
+ignore_default_excludes = false
+
+# Отключаем также поиск из IDE, у которого есть доступ к локальным env-файлам.
+# Codex требует transport даже для отключённого сервера в новом клоне.
+[mcp_servers.phpstorm]
+url = "http://127.0.0.1:64442/mcp"
+enabled = false

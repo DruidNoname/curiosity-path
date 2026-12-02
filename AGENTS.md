@@ -25,6 +25,17 @@
 
 ## Песочница и доступ
 
+При первом открытии проверенной копии подтверди доверие к проекту в Codex. Новая сессия загрузит профиль `curiosity-path` из [.codex/config.toml](.codex/config.toml). Для параллельной работы используй отдельные чистые копии с установленными зависимостями и только шаблоном `.env.example`. После изменения профиля начни новую сессию.
+
+Перед запуском агента выполни из корня копии в обычном терминале:
+
+```sh
+codex mcp get phpstorm
+codex sandbox -P curiosity-path -- sh -ec 'test -r .env.example && test ! -w .env.example && test ! -r .env.local && test ! -w .codex/config.toml && test -w . && yarn --version'
+```
+
+Первая команда должна показать `phpstorm (disabled)`, вторая — версию Yarn. Если CLI не находит профиль или сервер, проверь доверие именно к этой копии. Профиль закрывает локальные env-файлы Next.js и сетевой доступ команд. Для локальных проверок он разрешает чтение Node из NVM, кеша Yarn в Corepack и установленных версий Codex.
+
 Выполняй команды в песочнице Codex. Для проверок используй `yarn test`, `yarn lint`, `yarn typecheck` и `yarn build`. Соблюдай проектные ограничения из [.claude/settings.json](.claude/settings.json):
 
 - Пропускай чтение `.env`, `.env.local`, `.env.*.local` и `.env.production`. Исключай все `.env*` из редактирования. Для знакомства с переменными читай `.env.example`.
