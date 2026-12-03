@@ -4,12 +4,14 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import {Box, Typography} from "@mui/material";
 import {Ingredient} from "@/features/recipes/types";
 import {convertFractions, processNumber} from "@/features/recipes/utils";
+import Loader from "@/ui/Loader";
 
 type Props = {
     ingredients: Ingredient[];
+    isRecalculating: boolean;
 };
 
-export const IngredientsList: React.FC<Props> = ({ ingredients }) => {
+export const IngredientsList: React.FC<Props> = ({ ingredients, isRecalculating }) => {
     const searchParams = useSearchParams();
 
     const multiplier = React.useMemo(() => {
@@ -46,9 +48,13 @@ export const IngredientsList: React.FC<Props> = ({ ingredients }) => {
                     <Typography variant={'h4'}>
                         Ингредиенты:
                     </Typography>
-                    <ul>
-                        { ingredientItems }
-                    </ul>
+                    {isRecalculating ? (
+                        <Box role="status" sx={{ mb: '50px' }}>
+                            Пересчёт ингредиентов<Loader isDots />
+                        </Box>
+                    ) : (
+                        <ul>{ingredientItems}</ul>
+                    )}
                 </div>
             </Box>
         </ErrorBoundary>

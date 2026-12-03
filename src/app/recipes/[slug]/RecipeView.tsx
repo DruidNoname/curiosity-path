@@ -33,11 +33,17 @@ const Recipe: React.FC<Props> = ({ slug }) =>  {
     const searchParams = useSearchParams();
     const pathname = usePathname();
     const router = useRouter();
+    const [isRecalculating, startRecalculation] = React.useTransition();
+    const ingredientsRef = React.useRef<HTMLElement>(null);
+    const [ingredientsHeight, setIngredientsHeight] = React.useState<number>();
 
     const handleMultiplierChange = (newMultiplier: number) => {
+        setIngredientsHeight(ingredientsRef.current?.getBoundingClientRect().height);
         const params = new URLSearchParams(searchParams.toString());
         params.set('multiplier', newMultiplier.toString());
-        router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+        startRecalculation(() => {
+            router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+        });
     };
 
     const notes = recipe?.notes || null;
@@ -67,6 +73,16 @@ const Recipe: React.FC<Props> = ({ slug }) =>  {
     // Но если она пропала, пока страница была открыта, — та же 404, а не падение.
     if (data === null) notFound();
 
+    const ingredientsList = (
+        <section
+            ref={ingredientsRef}
+            aria-label="Ингредиенты"
+            style={{ display: 'flow-root', height: isRecalculating ? ingredientsHeight : undefined }}
+        >
+            <IngredientsList ingredients={ingredientsWithFixedUnits} isRecalculating={isRecalculating} />
+        </section>
+    );
+
     return(
         <ErrorBoundary componentName={'Recipe'}>
             <Box className={styles.recipeContainer}>
@@ -77,7 +93,7 @@ const Recipe: React.FC<Props> = ({ slug }) =>  {
                         <>
                             <RecipeIntro imageUrl={recipe?.image_url || ''} imageTitle={recipe?.name || 'Изображение блюда'} recipePreview={recipe?.summary || ''} />
                             {isMobile && <>
-                                <IngredientsList ingredients={ ingredientsWithFixedUnits }/>
+                                {ingredientsList}
                                 <Accordion sx={{mb: 2}}>
                                     <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                                         <Typography variant="h5" sx={{ paddingBottom: 0 }}>
@@ -101,7 +117,7 @@ const Recipe: React.FC<Props> = ({ slug }) =>  {
                         <>
                             {!isMobile &&
                                 <>
-                                    <IngredientsList ingredients={ ingredientsWithFixedUnits }/>
+                                    {ingredientsList}
                                     <RecipeCalculator
                                         ingredients={ingredientsWithFixedUnits}
                                         setMultiplier={handleMultiplierChange}
