@@ -3,7 +3,7 @@
 # флагом --no-verify; агентам он запрещён в настройках Claude Code.
 
 pre-commit:
-  parallel: true
+  parallel: false
   jobs:
     - name: eslint
       glob: "*.{js,jsx,ts,tsx,mjs,cjs}"

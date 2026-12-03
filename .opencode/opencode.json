@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "shell": "/home/druid/.config/opencode/bin/curiosity-path-sandbox-shell",
+  "instructions": [
+    ".opencode/instructions.md"
+  ],
+  "policies": [
+    { "action": "tool.use", "resource": "shell:*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:pwd *", "effect": "allow" },
+    { "action": "tool.use", "resource": "shell:node --version *", "effect": "allow" },
+    { "action": "tool.use", "resource": "shell:yarn --version *", "effect": "allow" },
+    { "action": "tool.use", "resource": "shell:yarn test *", "effect": "allow" },
+    { "action": "tool.use", "resource": "shell:yarn lint *", "effect": "allow" },
+    { "action": "tool.use", "resource": "shell:yarn typecheck *", "effect": "allow" },
+    { "action": "tool.use", "resource": "shell:yarn build *", "effect": "allow" },
+    { "action": "tool.use", "resource": "shell:git status *", "effect": "allow" },
+    { "action": "tool.use", "resource": "shell:git diff *", "effect": "allow" },
+    { "action": "tool.use", "resource": "shell:git log *", "effect": "allow" },
+    { "action": "tool.use", "resource": "shell:git show *", "effect": "allow" },
+    { "action": "tool.use", "resource": "shell:git branch --show-current *", "effect": "allow" },
+    { "action": "tool.use", "resource": "shell:git branch --list *", "effect": "allow" },
+    { "action": "tool.use", "resource": "shell:git rev-parse *", "effect": "allow" }
+  ]
+}
