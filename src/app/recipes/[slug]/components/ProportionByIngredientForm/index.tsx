@@ -8,8 +8,9 @@ type Props = {
     ingredients: Ingredient[];
     setMultiplier: (value: number) => void
     setOpen: (value: false) => void;
+    usePortal?: boolean;
 };
-export const ProportionByIngredientForm: React.FC<Props> = ({ingredients, setMultiplier, setOpen}) => {
+export const ProportionByIngredientForm: React.FC<Props> = ({ingredients, setMultiplier, setOpen, usePortal = true}) => {
     const options = React.useMemo(() =>
             ingredients?.map(ing => ({
                 value: ing.uid,
@@ -58,21 +59,32 @@ export const ProportionByIngredientForm: React.FC<Props> = ({ingredients, setMul
 
     return(
         <Box className={styles.Changer}>
-            {/* Ингредиент и его количество — одна строка на любой ширине: селект забирает всё
-                место, поле с количеством фиксированной ширины. Раньше флекс включался только
-                с md, и ниже 900px граммы уезжали под селект. */}
-            <Box sx={{display: 'flex', justifyContent: 'space-between', gap: '16px',  width: '100%', mb: 2, alignItems: 'center'}}>
+            {/* На узком экране (мобильный диалог) поля идут друг под другом и не
+                обрезаются по ширине; с sm возвращается строка с полем фиксированной ширины. */}
+            <Box sx={{
+                display: 'flex',
+                flexDirection: {xs: 'column', sm: 'row'},
+                justifyContent: 'space-between',
+                gap: '16px',
+                width: '100%',
+                mb: 2,
+                alignItems: {xs: 'stretch', sm: 'center'},
+            }}>
 
                 <Select
                     className={styles.Select}
                     options={options || []}
                     value={selected}
                     onChange={handleSelect}
+                    usePortal={usePortal}
+                    aria-label="Ингредиент"
                 />
                 <Input
                     value={inputValue}
                     className={styles.Input}
+                    sx={{width: {xs: '100%', sm: '90px'}}}
                     onChange={handleInputChange}
+                    inputProps={{'aria-label': 'Количество ингредиента'}}
                     endAdornment={
                         <InputAdornment component={'span'} position="end" sx={{ lineHeight: '24px', paddingBottom: '0'}}>
                             <Typography component="span" variant="body2">

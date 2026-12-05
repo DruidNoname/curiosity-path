@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {useRecipeBySlug} from "@/features/recipes/hooks";
-import {Accordion, AccordionDetails, AccordionSummary, Box, Divider, Typography} from "@mui/material";
+import {Box, Divider} from "@mui/material";
 import styles from "./style.module.css";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import {Recipe as RecipeType} from "@/features/recipes/types";
@@ -18,7 +18,6 @@ import RecipeIntro from "@/app/recipes/[slug]/components/RecipeIntro";
 import RecipeTips from "@/app/recipes/[slug]/components/RecipeTips";
 import {useTheme} from "@mui/material/styles";
 import {useMediaQuery} from "@mui/system";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 interface Props {
     slug: string;
@@ -73,7 +72,7 @@ const Recipe: React.FC<Props> = ({ slug }) =>  {
     // Но если она пропала, пока страница была открыта, — та же 404, а не падение.
     if (data === null) notFound();
 
-    const ingredientsList = (
+    const renderIngredients = () => (
         <section
             ref={ingredientsRef}
             aria-label="Ингредиенты"
@@ -92,23 +91,17 @@ const Recipe: React.FC<Props> = ({ slug }) =>  {
                     mainContent={
                         <>
                             <RecipeIntro imageUrl={recipe?.image_url || ''} imageTitle={recipe?.name || 'Изображение блюда'} recipePreview={recipe?.summary || ''} />
-                            {isMobile && <>
-                                {ingredientsList}
-                                <Accordion sx={{mb: 2}}>
-                                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                                        <Typography variant="h5" sx={{ paddingBottom: 0 }}>
-                                        Калькулятор расчёта ингредиентов
-                                        </Typography>
-                                    </AccordionSummary>
-                                    <AccordionDetails>
-                                        <RecipeCalculator
-                                            ingredients={ingredientsWithFixedUnits}
-                                            setMultiplier={handleMultiplierChange}
-                                            disabled={isLoading}
-                                        />
-                                    </AccordionDetails>
-                                </Accordion>
-                            </>}
+                            {isMobile && (
+                                <>
+                                    {renderIngredients()}
+                                    <RecipeCalculator
+                                        variant="mobile"
+                                        ingredients={ingredientsWithFixedUnits}
+                                        setMultiplier={handleMultiplierChange}
+                                        disabled={isLoading}
+                                    />
+                                </>
+                            )}
                             <Divider sx={{ mb: 4, borderStyle: 'dashed' }} />
                             <RecipeInstructions recipe={recipe} />
                         </>
@@ -117,7 +110,7 @@ const Recipe: React.FC<Props> = ({ slug }) =>  {
                         <>
                             {!isMobile &&
                                 <>
-                                    {ingredientsList}
+                                    {renderIngredients()}
                                     <RecipeCalculator
                                         ingredients={ingredientsWithFixedUnits}
                                         setMultiplier={handleMultiplierChange}
