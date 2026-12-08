@@ -9,11 +9,12 @@
 }
 
 .TechSpoiler {
+    display: flow-root;
+    padding-bottom: var(--paragraph-gap);
     color: var(--color-text-primary);
 }
 
 .TechSpoiler > summary {
-    padding-bottom: var(--paragraph-gap);
     font-size: 1rem;
     line-height: 1.5;
     font-weight: 600;
@@ -23,11 +24,7 @@
 
 .TechSpoiler > summary:focus-visible {
     outline: 2px solid var(--color-primary-main);
-    outline-offset: 3px;
-}
-
-.TechSpoiler[open] > summary {
-    padding-bottom: 0;
+    outline-offset: -3px;
 }
 
 .TechSpoiler[open] > p:first-of-type {
@@ -36,4 +33,8 @@
 
 .TechSpoiler > p {
     padding-bottom: var(--paragraph-gap);
+}
+
+.TechSpoiler > p:last-child {
+    padding-bottom: 0;
 }
