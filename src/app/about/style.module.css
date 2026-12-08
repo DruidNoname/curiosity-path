@@ -7,3 +7,33 @@
         margin-bottom: 20px;
     }
 }
+
+.TechSpoiler {
+    color: var(--color-text-primary);
+}
+
+.TechSpoiler > summary {
+    padding-bottom: var(--paragraph-gap);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    overflow-wrap: break-word;
+}
+
+.TechSpoiler > summary:focus-visible {
+    outline: 2px solid var(--color-primary-main);
+    outline-offset: 3px;
+}
+
+.TechSpoiler[open] > summary {
+    padding-bottom: 0;
+}
+
+.TechSpoiler[open] > p:first-of-type {
+    padding-top: var(--paragraph-gap);
+}
+
+.TechSpoiler > p {
+    padding-bottom: var(--paragraph-gap);
+}
