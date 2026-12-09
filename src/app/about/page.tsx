@@ -9,6 +9,7 @@ import Title from "@/components/Title";
 import {yearsWord} from "./utils";
 import {useIsClient} from "@/helpers/useIsClient";
 import urls from "@/config/urls";
+import Spoiler from "@/ui/Spoiler";
 
 const PORTRAIT_URL = `${urls.wp}/wp-content/uploads/2026/02/photo_2026-02-26_23-04-36.jpg`;
 
@@ -41,7 +42,13 @@ const About: React.FC = () => {
             <Box>
                 <ImageBordered src={PORTRAIT_URL} alt={'Фото автора'} title={'Фото автора'} classNameWrapper={styles.MyPortret}/>
                 <p><i>Привет, меня зовут Оля, {years && <>мне {years.age} {yearsWord(years.age)},{' '}</>}я&nbsp;веб-разработчик{years && <> с&nbsp;{years.experience}-летним стажем</>}. Заархивированная тётенька на&nbsp;фоне моря&nbsp;&mdash; это&nbsp;я. Говорят, что тётеньками в&nbsp;купальниках хорошо рекламируется что угодно, даже блог. Вот и&nbsp;попробуем.</i></p>
-                <p>Этот проект продуман и&nbsp;разработан лично мной на&nbsp;<b>React&nbsp;19</b> и&nbsp;<b>Next.js&nbsp;16</b> на&nbsp;<b>TypeScript</b>. Интерфейс&nbsp;&mdash; на&nbsp;<b>MUI</b>, данные ходят через <b>TanStack Query</b> из&nbsp;REST API WordPress (и&nbsp;чуть-чуть через GraphQL), прибывшие тексты проходят через собственную санитизацию. Тестирование в основном на&nbsp;<b>Jest</b>. Из интересных ходов&nbsp;&mdash; звук в&nbsp;<Link href={'/breather'}>«Бризере»</Link> синтезируется прямо в&nbsp;браузере через <b>Web Audio API</b>. Клиентская часть лежит на&nbsp;next-овской&nbsp;же облачной платформе <b>Vercel</b>. Серверная&nbsp;&mdash; собрана из&nbsp;дипсика и&nbsp;палок на&nbsp;headless-WordPress. А сейчас у меня в консоли IDE живёт и властвует Claude Code.</p>
+                <p>Этот проект продуман и&nbsp;разработан лично мной на&nbsp;<b>React&nbsp;19</b> и&nbsp;<b>Next.js&nbsp;16</b> на&nbsp;<b>TypeScript</b>.</p>
+                <Spoiler summary={'Технический стек'} className={styles.TechSpoiler}>
+                    <p>Интерфейс&nbsp;&mdash; на&nbsp;<b>MUI</b>, данные ходят через <b>TanStack Query</b> из&nbsp;REST API WordPress (и&nbsp;чуть-чуть через GraphQL), прибывшие тексты проходят через собственную санитизацию. Тестирование в основном на&nbsp;<b>Jest</b>. Из интересных ходов&nbsp;&mdash; звук в&nbsp;<Link href={'/breather'}>«Бризере»</Link> синтезируется прямо в&nbsp;браузере через <b>Web Audio API</b>. Клиентская часть лежит на&nbsp;next-овской&nbsp;же облачной платформе <b>Vercel</b>. Серверная&nbsp;&mdash; собрана из&nbsp;дипсика и&nbsp;палок на&nbsp;headless-WordPress.</p>
+                </Spoiler>
+                <Spoiler summary={'AI-инструменты разработки'} className={styles.TechSpoiler}>
+                    <p>С&nbsp;инструментами разработки за&nbsp;время жизни проекта тоже случилась некоторая эволюция. Сначала у&nbsp;меня в&nbsp;консоли IDE жил и&nbsp;властвовал <b>Claude&nbsp;Code</b>, потом его сменил <b>Codex</b>, а&nbsp;теперь там уже целая оркестрация AI-агентов. От&nbsp;одного собеседника в&nbsp;консоли&nbsp;&mdash; к&nbsp;целому коллективу, работу которого приходится дирижировать.</p>
+                </Spoiler>
                 <p>Кроме <b>постов блога</b> в пространстве живёт <b>горсть инструментов разной степени нужности</b> и&nbsp;упоротости: <Link href={'/recipes'}>справочник рецептов</Link> с&nbsp;расчётом граммовки ингредиентов, <Link href={'/breather'}>«Бризер»</Link>&nbsp;&mdash; дыхательный метроном (созданный, вообще-то, для упражнений ЛФК) и&nbsp;<Link href={'/capoeira-songs'}>песенник капоэйры</Link>. На&nbsp;<Link href={'/test-subject'}>странице dev-экспериментов</Link> можно посмотреть, над чем я&nbsp;работаю в&nbsp;данный момент. Или не&nbsp;работаю, если выдохлась.</p>
                 <p>Хотя <b><i>разработка</i></b>&nbsp;&mdash; моя любимая до&nbsp;одержимости профессия, проект этот в&nbsp;первую очередь про тексты. Тексты&nbsp;&mdash; о&nbsp;мире вокруг меня на&nbsp;расстоянии разной длины радиусов. Потому что жизнь&nbsp;&mdash; любая жизнь, в&nbsp;том числе и&nbsp;моя&nbsp;&mdash; слишком яркая и&nbsp;интересная штука, чтобы её&nbsp;забывать.</p>
                 <p>Помимо программирования я&nbsp;увлекаюсь:
