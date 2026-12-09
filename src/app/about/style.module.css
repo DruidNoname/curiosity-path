@@ -9,40 +9,42 @@
 }
 
 .TechSpoiler {
-    display: flow-root;
+    margin-bottom: var(--paragraph-gap);
     color: var(--color-text-primary);
 }
 
 .TechSpoiler > summary {
+    width: fit-content;
+    max-width: 100%;
     font-size: 1rem;
     line-height: 1.5;
-    font-weight: 600;
-    font-style: italic;
+    font-weight: 400;
+    font-style: normal;
     color: var(--color-primary-main);
-    padding: 8px 16px;
-    text-decoration: underline dotted;
-    text-underline-offset: 3px;
+    text-decoration: none;
     overflow-wrap: break-word;
+}
+
+details.TechSpoiler > summary:first-of-type::before {
+    display: inline-block;
+    width: 2.25em;
+    content: '[+]';
+    content: '[+]' / '';
+}
+
+details.TechSpoiler[open] > summary:first-of-type::before {
+    content: '[−]';
+    content: '[−]' / '';
 }
 
 .TechSpoiler > summary:focus-visible {
     outline: 2px solid var(--color-primary-main);
-    outline-offset: 2px;
+    outline-offset: 4px;
     border-radius: 2px;
 }
 
-.TechSpoiler[open] > p:first-of-type {
-    padding-top: var(--paragraph-gap);
-    padding-bottom: 0;
-}
-
-.SpoilerRule {
-    display: none;
-    width: 48px;
-    margin-top: var(--paragraph-gap);
-    border-top: 1px solid rgba(var(--color-primary-main-rgb), 0.4);
-}
-
-.TechSpoiler[open] > .SpoilerRule {
-    display: block;
+.TechSpoiler[open] > p {
+    margin: var(--paragraph-gap) 0 0;
+    padding: 0 0 0 var(--paragraph-gap);
+    border-left: 1px solid rgba(var(--color-text-secondary-rgb), 0.45);
 }
