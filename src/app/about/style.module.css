@@ -16,6 +16,8 @@
 .TechSpoiler > summary {
     width: fit-content;
     max-width: 100%;
+    margin: -4px 0 -4px -8px;
+    padding: 4px 8px;
     font-size: 1rem;
     line-height: 1.5;
     font-weight: 400;
@@ -23,6 +25,10 @@
     color: var(--color-primary-main);
     text-decoration: none;
     overflow-wrap: break-word;
+
+    @media (min-width: 768px) {
+        max-width: calc(100% - 340px);
+    }
 }
 
 details.TechSpoiler > summary:first-of-type::before {
@@ -39,7 +45,7 @@ details.TechSpoiler[open] > summary:first-of-type::before {
 
 .TechSpoiler > summary:focus-visible {
     outline: 2px solid var(--color-primary-main);
-    outline-offset: 4px;
+    outline-offset: 0;
     border-radius: 2px;
 }
 
