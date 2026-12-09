@@ -10,7 +10,6 @@
 
 .TechSpoiler {
     display: flow-root;
-    padding-bottom: var(--paragraph-gap);
     color: var(--color-text-primary);
 }
 
@@ -18,23 +17,32 @@
     font-size: 1rem;
     line-height: 1.5;
     font-weight: 600;
-    color: var(--color-text-primary);
+    font-style: italic;
+    color: var(--color-primary-main);
+    padding: 8px 16px;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
     overflow-wrap: break-word;
 }
 
 .TechSpoiler > summary:focus-visible {
     outline: 2px solid var(--color-primary-main);
-    outline-offset: -3px;
+    outline-offset: 2px;
+    border-radius: 2px;
 }
 
 .TechSpoiler[open] > p:first-of-type {
     padding-top: var(--paragraph-gap);
-}
-
-.TechSpoiler > p {
-    padding-bottom: var(--paragraph-gap);
-}
-
-.TechSpoiler > p:last-child {
     padding-bottom: 0;
+}
+
+.SpoilerRule {
+    display: none;
+    width: 48px;
+    margin-top: var(--paragraph-gap);
+    border-top: 1px solid rgba(var(--color-primary-main-rgb), 0.4);
+}
+
+.TechSpoiler[open] > .SpoilerRule {
+    display: block;
 }
